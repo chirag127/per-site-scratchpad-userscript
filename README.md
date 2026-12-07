@@ -27,6 +27,20 @@ Storage keys (visible in Tampermonkey → Storage tab):
 - `scratchpad:<hostname>` — the note contents
 - `scratchpad-open:<hostname>` — whether the pad was visible on last close
 
+## Run and test
+
+There is no build step and no package manifest. The script is one plain JavaScript file.
+
+- Run: install it in a userscript manager, then open any page.
+- Syntax check: `node --check per-site-scratchpad.user.js` (prints nothing and exits 0 when healthy).
+- There are no automated tests. Check behavior by hand in a browser.
+
+## Project layout
+
+- `per-site-scratchpad.user.js` - the userscript (metadata block and code).
+- `okf/` - repository knowledge bundle (OKF v0.3).
+- `LICENSE` - MIT license.
+
 ## Known limitations
 
 - **Same-hostname only.** `docs.example.com` and `blog.example.com` are separate pads. This is intentional — subdomain-scoped notes are usually what you want.
